@@ -1,0 +1,18 @@
+/*
+Theme Name: J&B Coffee Production
+Theme URI: https://jnbcoffee.com.np
+Author: Abhishek Adhikari
+Description: J&B Coffee Hetauda — best specialty coffee shop, cafe, and event venue in Hetauda, Nepal. Private dining, birthday parties, corporate brunches, and remote work-friendly cafe with free WiFi. Crafted coffee, homemade cakes, and warm Nepali hospitality.
+Version: 3.4.0
+Requires at least: 6.0
+Tested up to: 6.5
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: jnbcoffee
+Tags: custom-logo, custom-menu, featured-images, theme-options, block-patterns, translation-ready
+*/
+
+body {
+	margin: 0;
+}

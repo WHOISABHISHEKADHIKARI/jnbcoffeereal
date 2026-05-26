@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<?php wp_head(); ?>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body <?php body_class( 'min-h-screen bg-background overflow-x-hidden' ); ?> x-data="{ mobileOpen: false, isScrolled: false }" @scroll.window="isScrolled = window.scrollY > 30">
+
+<?php 
+$transparent = is_front_page(); 
+$phone = get_theme_mod('jnbcoffee_phone', '+977 980-000-0000');
+$email = get_theme_mod('jnbcoffee_email', 'hello@jnbcoffee.com.np');
+?>
+
+<header :class="isScrolled || !<?php echo $transparent ? 'true' : 'false'; ?> ? 'bg-white/95 backdrop-blur-md shadow-sm py-2' : 'bg-transparent py-4'" 
+		class="fixed top-0 w-full z-50 transition-all duration-500">
+	<div class="container mx-auto px-5 md:px-8 flex items-center justify-between">
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center group">
+			<?php 
+			$custom_logo_id = get_theme_mod( 'custom_logo' );
+			$logo = wp_get_attachment_image_src( $custom_logo_id , 'full' );
+			if ( has_custom_logo() ) {
+				echo '<img src="' . esc_url( $logo[0] ) . '" alt="' . get_bloginfo( 'name' ) . '" class="h-11 w-auto transition-transform duration-300 group-hover:scale-105 drop-shadow">';
+			} else {
+				echo '<span class="text-2xl font-bold text-primary">' . get_bloginfo( 'name' ) . '</span>';
+			}
+			?>
+		</a>
+
+		<nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium">
+			<?php
+			if ( has_nav_menu( 'primary' ) ) {
+				wp_nav_menu( array(
+					'theme_location' => 'primary',
+					'container'      => false,
+					'items_wrap'     => '%3$s',
+					'fallback_cb'    => false,
+					'walker'         => new JNBCoffee_Walker_Nav_Menu( $transparent ),
+				) );
+			} else {
+				echo '<p class="text-xs text-muted-foreground">Please assign a menu to the Primary location.</p>';
+			}
+			?>
+		</nav>
+
+		<div class="flex items-center gap-3">
+			<a href="<?php echo esc_url( home_url( '/events' ) ); ?>" class="hidden lg:flex bg-accent hover:bg-accent/85 text-white rounded-full px-6 h-10 text-sm font-semibold shadow-md hover:shadow-lg transition-all items-center">
+				Book a Table
+			</a>
+			<button class="lg:hidden p-2 rounded-lg" @click="mobileOpen = true" aria-label="Open menu">
+				<i data-lucide="menu" :class="isScrolled || !<?php echo $transparent ? 'true' : 'false'; ?> ? 'text-foreground' : 'text-white drop-shadow'"></i>
+			</button>
+		</div>
+	</div>
+</header>
+
+<!-- Mobile Menu -->
+<template x-if="mobileOpen">
+	<div class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm" @click="mobileOpen = false">
+		<div class="absolute right-0 top-0 h-full w-72 bg-white shadow-2xl flex flex-col p-8" @click.stop>
+			<div class="flex justify-between items-center mb-10">
+				<?php 
+				if ( has_custom_logo() ) {
+					echo '<img src="' . esc_url( $logo[0] ) . '" alt="' . get_bloginfo( 'name' ) . '" class="h-12 w-auto">';
+				} else {
+					echo '<span class="text-2xl font-bold text-primary">' . get_bloginfo( 'name' ) . '</span>';
+				}
+				?>
+				<button @click="mobileOpen = false" class="p-2 rounded-full hover:bg-muted transition-colors">
+					<i data-lucide="x" class="w-5 h-5"></i>
+				</button>
+			</div>
+			<nav class="flex flex-col gap-5">
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="text-xl font-semibold text-foreground hover:text-accent transition-colors">Home</a>
+				<?php
+				if ( has_nav_menu( 'primary' ) ) {
+					wp_nav_menu( array(
+						'theme_location' => 'primary',
+						'container'      => false,
+						'items_wrap'     => '%3$s',
+						'walker'         => new JNBCoffee_Mobile_Walker_Nav_Menu(),
+					) );
+				}
+				?>
+			</nav>
+			<a href="<?php echo esc_url( home_url( '/events' ) ); ?>" class="mt-auto bg-accent hover:bg-accent/85 text-white rounded-full h-12 font-semibold flex items-center justify-center">
+				Book a Table
+			</a>
+		</div>
+	</div>
+</template>
+
+<?php
+/**
+ * Custom Walkers for Menus
+ */
+class JNBCoffee_Walker_Nav_Menu extends Walker_Nav_Menu {
+	private $transparent;
+	public function __construct( $transparent ) {
+		$this->transparent = $transparent;
+	}
+	public function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
+		$classes = empty( $item->classes ) ? array() : (array) $item->classes;
+		$active_class = in_array( 'current-menu-item', $classes ) ? 'text-accent after:w-full' : 'after:w-0 hover:after:w-full';
+		$color_class = $this->transparent ? 'text-white drop-shadow' : 'text-foreground';
+		
+		$output .= '<a href="' . esc_url( $item->url ) . '" class="transition-colors duration-200 hover:text-accent relative after:content-[\'\'] after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:bg-accent after:transition-all after:duration-300 ' . $active_class . ' ' . $color_class . '">';
+		$output .= $item->title;
+		$output .= '</a>';
+	}
+}
+
+class JNBCoffee_Mobile_Walker_Nav_Menu extends Walker_Nav_Menu {
+	public function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
+		$classes = empty( $item->classes ) ? array() : (array) $item->classes;
+		$active_class = in_array( 'current-menu-item', $classes ) ? 'text-accent' : 'text-foreground hover:text-accent';
+		
+		$output .= '<a href="' . esc_url( $item->url ) . '" class="text-xl font-semibold transition-colors ' . $active_class . '">';
+		$output .= $item->title;
+		$output .= '</a>';
+	}
+}
+?>

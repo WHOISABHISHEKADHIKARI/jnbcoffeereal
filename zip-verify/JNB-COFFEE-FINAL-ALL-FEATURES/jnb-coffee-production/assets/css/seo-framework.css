@@ -1,0 +1,150 @@
+/* SEO Framework Styles for Blog Posts */
+
+/* SEO Framework Sections */
+.seo-section {
+	background: var(--jnb-soft);
+	border-radius: var(--card-radius);
+	padding: 32px;
+	margin: 32px 0;
+	border: 1px solid var(--jnb-border);
+}
+
+.seo-section h2 {
+	font-size: 1.75rem;
+	color: var(--jnb-secondary);
+	margin-bottom: 20px;
+	font-family: "cooper-black-std", serif, "Nunito Sans", Arial, sans-serif;
+}
+
+.seo-section h3 {
+	font-size: 1.25rem;
+	color: var(--jnb-ink);
+	margin: 16px 0 8px;
+	font-family: "cooper-black-std", serif, "Nunito Sans", Arial, sans-serif;
+}
+
+/* Key Takeaways */
+.seo-takeaways-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.seo-takeaways-list li {
+	padding: 12px 0 12px 32px;
+	position: relative;
+	border-bottom: 1px solid var(--jnb-border);
+}
+
+.seo-takeaways-list li:last-child {
+	border-bottom: none;
+}
+
+.seo-takeaways-list li:before {
+	content: "✓";
+	position: absolute;
+	left: 0;
+	top: 12px;
+	color: var(--jnb-primary);
+	font-weight: 700;
+	font-size: 1.1rem;
+}
+
+/* Expert Insights */
+.seo-insight-quote {
+	background: var(--jnb-white);
+	border-left: 4px solid var(--jnb-primary);
+	padding: 20px;
+	margin: 16px 0;
+	font-style: italic;
+	border-radius: 0 var(--card-radius) var(--card-radius) 0;
+}
+
+/* Data & Research */
+.seo-data-item {
+	padding: 12px 0;
+	margin: 0;
+	border-bottom: 1px solid var(--jnb-border);
+}
+
+.seo-data-item:last-child {
+	border-bottom: none;
+}
+
+/* FAQ Section */
+.seo-faq-item {
+	background: var(--jnb-white);
+	padding: 20px;
+	margin: 16px 0;
+	border-radius: var(--card-radius);
+	border: 1px solid var(--jnb-border);
+}
+
+.seo-faq-question {
+	font-size: 1.1rem;
+	color: var(--jnb-secondary);
+	margin: 0 0 12px;
+}
+
+.seo-faq-answer {
+	color: var(--jnb-muted);
+	line-height: 1.7;
+}
+
+/* Internal Links & Sources */
+.seo-links-list,
+.seo-sources-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.seo-links-list li,
+.seo-sources-list li {
+	padding: 10px 0;
+	border-bottom: 1px solid var(--jnb-border);
+}
+
+.seo-links-list li:last-child,
+.seo-sources-list li:last-child {
+	border-bottom: none;
+}
+
+.seo-links-list a,
+.seo-sources-list a {
+	color: var(--jnb-primary);
+	font-weight: 600;
+}
+
+.seo-links-list a:hover,
+.seo-sources-list a:hover {
+	text-decoration: underline;
+}
+
+/* Blog Card Focus Keyword */
+.post-card-keyword {
+	display: inline-block;
+	background: var(--jnb-soft);
+	color: var(--jnb-secondary);
+	font-size: 0.75rem;
+	padding: 4px 10px;
+	border-radius: 12px;
+	margin: 8px 0;
+	font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	.seo-section {
+		padding: 20px;
+		margin: 24px 0;
+	}
+	
+	.seo-section h2 {
+		font-size: 1.5rem;
+	}
+	
+	.seo-faq-item {
+		padding: 16px;
+	}
+}

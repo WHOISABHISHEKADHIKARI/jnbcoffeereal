@@ -1,0 +1,16 @@
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /wp-includes/
+Disallow: /wp-content/plugins/
+Disallow: /feed/
+Disallow: /trackback/
+Disallow: /xmlrpc.php
+
+Sitemap: https://jnbcoffee.com.np/sitemap_index.xml

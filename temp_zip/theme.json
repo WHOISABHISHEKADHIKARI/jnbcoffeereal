@@ -1,0 +1,63 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+		"layout": {
+			"contentSize": "1120px",
+			"wideSize": "1280px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"palette": [
+				{ "slug": "primary", "name": "Primary Rose", "color": "#A25656" },
+				{ "slug": "accent", "name": "Deep Coffee", "color": "#240202" },
+				{ "slug": "secondary", "name": "Plum", "color": "#971F9E" },
+				{ "slug": "background", "name": "Background", "color": "#FFFFFF" },
+				{ "slug": "muted", "name": "Muted", "color": "#F5F5F5" },
+				{ "slug": "foreground", "name": "Foreground", "color": "#1A1A1A" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"fontFamily": "Poppins, Arial, sans-serif",
+					"name": "Poppins Fallback",
+					"slug": "poppins"
+				},
+				{
+					"fontFamily": "\"Nunito Sans\", Arial, sans-serif",
+					"name": "Nunito Sans Fallback",
+					"slug": "nunito"
+				}
+			]
+		},
+		"spacing": {
+			"units": [ "px", "rem", "em", "%", "vw", "vh" ]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "#FFFFFF",
+			"text": "#1A1A1A"
+		},
+		"typography": {
+			"fontFamily": "Poppins, Arial, sans-serif",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "\"Nunito Sans\", Arial, sans-serif",
+					"fontWeight": "800",
+					"lineHeight": "1.08"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "#240202"
+				}
+			}
+		}
+	}
+}

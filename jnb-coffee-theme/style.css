@@ -1,0 +1,25 @@
+/*
+Theme Name: J&B Coffee
+Theme URI: https://jnbcoffee.com.np
+Author: Trae Assistant
+Author URI: https://trae.ai
+Description: Kathmandu's neighborhood coffee house blending Nepali warmth with specialty coffee culture.
+Version: 1.0.1
+Requires at least: 6.0
+Tested up to: 6.4
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: jnbcoffee
+Tags: custom-menu, featured-images, full-width-template, theme-options, translation-ready, accessibility-ready
+*/
+
+/* 
+  Zero-deployment theme. 
+  Uses Tailwind CSS via Play CDN for zero build steps.
+*/
+
+body {
+    margin: 0;
+    padding: 0;
+}
