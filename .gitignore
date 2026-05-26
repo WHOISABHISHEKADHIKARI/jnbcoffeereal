@@ -1,0 +1,7 @@
+*.log  node_modules/ 
+vendor/ 
+*.zip 
+.uploads/ 
+artifacts/ 
+cache/ 
+*.log 
